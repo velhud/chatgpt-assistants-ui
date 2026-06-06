@@ -1,0 +1,347 @@
+/* Modern Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #ffffff;
+  color: #333;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Layout */
+.main-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background-color: #202123;
+  color: #ececf1;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.sidebar-header {
+  margin-bottom: 20px;
+  padding: 5px;
+}
+
+.create-chat-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  background-color: transparent;
+  border: 1px solid #565869;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.create-chat-btn:hover {
+  background-color: #2b2c2f;
+}
+
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Scrollbar for sidebar */
+.chat-list::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-list::-webkit-scrollbar-thumb {
+  background-color: #565869;
+  border-radius: 3px;
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  margin-bottom: 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #ececf1;
+  transition: background-color 0.2s;
+}
+
+.chat-item:hover {
+  background-color: #2a2b32;
+}
+
+.chat-item.active {
+  background-color: #343541;
+}
+
+.chat-item-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: 10px;
+}
+
+.chat-item-name input {
+  width: 100%;
+  background: #40414f;
+  border: 1px solid #565869;
+  color: #fff;
+  padding: 4px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: #c5c5d2;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+  padding: 2px;
+}
+
+.chat-item:hover .delete-btn {
+  opacity: 1;
+}
+
+.delete-btn:hover {
+  color: #fff;
+}
+
+/* Chat Panel */
+.chat-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #343541; /* Dark theme chat background */
+  position: relative;
+}
+
+/* Chat Header - simplified or removed for cleaner look, but keeping if structure needs it */
+.chat-header {
+  display: none; /* Hiding explicit header for cleaner look, similar to ChatGPT */
+}
+
+/* Messages Area */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 120px; /* Space for input */
+  scroll-behavior: smooth;
+}
+
+.message {
+  padding: 24px 0;
+  width: 100%;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  color: #d1d5db;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.message-content-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 20px;
+}
+
+.message-content {
+  width: 100%;
+  overflow-wrap: break-word;
+}
+
+.message.user {
+  background-color: #343541;
+}
+
+.message.assistant {
+  background-color: #444654;
+}
+
+/* Typography and Markdown Styles in messages */
+.message.assistant h1,
+.message.assistant h2,
+.message.assistant h3,
+.message.assistant h4 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #ececf1;
+}
+
+.message.assistant h1 { font-size: 2em; }
+.message.assistant h2 { font-size: 1.5em; }
+.message.assistant h3 { font-size: 1.25em; }
+
+.message.assistant p {
+  margin-bottom: 1rem;
+}
+.message.assistant p:last-child {
+  margin-bottom: 0;
+}
+
+.message.assistant ul,
+.message.assistant ol {
+  margin: 1em 0;
+  padding-left: 2em;
+}
+
+.message.assistant li {
+  margin-bottom: 0.5em;
+}
+
+.message.assistant a {
+  color: #10a37f;
+  text-decoration: underline;
+}
+
+.message.assistant blockquote {
+  border-left: 4px solid #565869;
+  margin: 1em 0;
+  padding-left: 1em;
+  color: #8e8ea0;
+}
+
+/* Code Blocks & Syntax Highlighting */
+.message.assistant pre {
+  margin: 1em 0;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  background-color: #0d1117; /* Darker bg for code */
+}
+
+.message.assistant code {
+  font-family: 'Menlo', 'Consolas', monospace;
+  font-size: 0.9em;
+}
+
+/* Inline code */
+.message.assistant p code,
+.message.assistant li code {
+  background-color: rgba(255,255,255,0.1);
+  padding: 2px 4px;
+  border-radius: 3px;
+  color: #ececf1;
+}
+
+/* Code Header (Language + Copy) */
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: #343541;
+  border-bottom: 1px solid #565869;
+  font-family: sans-serif;
+  font-size: 12px;
+  color: #c5c5d2;
+}
+
+.copy-btn {
+  background: none;
+  border: none;
+  color: #c5c5d2;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.copy-btn:hover {
+  color: #fff;
+}
+
+.copy-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Input Area */
+.chat-input-area {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px 0;
+  background: linear-gradient(180deg, rgba(53,53,65,0), #343541 40%);
+}
+
+.input-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+}
+
+#user-input {
+  width: 100%;
+  padding: 12px 45px 12px 16px; /* Right padding for button */
+  background-color: #40414f;
+  border: 1px solid rgba(32,33,35,0.5);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+  outline: none;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  resize: none; /* If we switch to textarea */
+}
+
+#user-input:focus {
+  border-color: rgba(32,33,35,0.5); /* Keep subtle */
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+.send-btn {
+  position: absolute;
+  right: 30px;
+  bottom: 8px; /* Adjust based on input height */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #ececf1;
+  padding: 5px;
+  border-radius: 4px;
+}
+.send-btn:hover {
+  background-color: #202123;
+}
+.send-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none; /* Simple hide for now */
+  }
+}

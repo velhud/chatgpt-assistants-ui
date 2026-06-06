@@ -1,0 +1,4 @@
+Flask
+openai
+pyinstaller
+pywin32; platform_system == "Windows"
